@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAEK7 API Integration</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        :root {
+            --bg-dark: #0a0c12; --bg-card: #0f131c; --bg-input: #1a1e29;
+            --border: #2d3748; --text: #eef2ff; --primary: #3b82f6;
+        }
+        body.light-mode { --bg-dark: #f3f4f6; --bg-card: #ffffff; --bg-input: #e5e7eb; --border: #d1d5db; --text: #1f2937; }
+        body { background: var(--bg-dark); color: var(--text); transition: 0.3s; }
+        .container { max-width: 1200px; margin: auto; padding: 20px; }
+        .card { background: var(--bg-card); border-radius: 24px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--border); }
+        textarea, input { width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 16px; padding: 12px; color: var(--text); margin: 10px 0; }
+        .btn-primary { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 40px; cursor: pointer; }
+        .endpoint { background: var(--bg-input); border-radius: 16px; padding: 16px; margin-top: 16px; font-family: monospace; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card"><h2>🔌 MAEK7 API Integration</h2><p>محاكاة استقبال بيانات من أنظمة خارجية (ERP, CRM) وتحليلها</p></div>
+    <div class="card">
+        <h3>📥 استيراد بيانات عبر API (محاكاة)</h3>
+        <textarea id="apiPayload" rows="5" placeholder='{"sales":[{"product":"هاتف","amount":5000}],"customers":100}'></textarea>
+        <button id="processApiBtn" class="btn-primary">معالجة البيانات</button>
+        <div id="result"></div>
+        <div class="endpoint">
+            <strong>🔗 نقاط النهاية المقترحة للتكامل:</strong><br>
+            - POST /api/maek7/analyze ← تحليل عام<br>
+            - POST /api/maek7/sales ← تحليل مبيعات<br>
+            - POST /api/maek7/support ← تصنيف تذكرة
+        </div>
+    </div>
+</div>
+<script>
+    document.getElementById('processApiBtn').onclick = () => {
+        const payload = document.getElementById('apiPayload').value.trim();
+        if(!payload) return;
+        try{
+            const data = JSON.parse(payload);
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `<div class="card">✅ تم استلام البيانات بنجاح.<br>المفتاحات: ${Object.keys(data).join(', ')}<br>يمكن الآن توجيهها إلى وحدات MAEK7 الأخرى.</div>`;
+        } catch(e){
+            document.getElementById('result').innerHTML = `<div class="card">❌ خطأ في تنسيق JSON: ${e.message}</div>`;
+        }
+    };
+    document.getElementById('themeToggle')?.addEventListener('click',()=>document.body.classList.toggle('light-mode'));
+</script>
+</body>
+</html>
